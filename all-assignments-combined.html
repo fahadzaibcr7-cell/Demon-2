@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Assignments — All in One</title>
+<style>
+  :root{
+    --ink:#1b2430; --paper:#f6f5f1; --panel:#ffffff; --line:#dcd8cb;
+    --accent:#2f5d8a; --accent2:#2f7d6b;
+  }
+  *{box-sizing:border-box;}
+  html, body{
+    font-family:'Segoe UI', system-ui, sans-serif;
+    background:var(--paper); color:var(--ink); margin:0; padding:0;
+    width:100%;
+  }
+
+  /* Top tab bar (instead of a sidebar, for maximum compatibility) */
+  nav{
+    width:100%; background:#1b2430; color:#f0efe9;
+    padding:14px 12px;
+  }
+  nav h1{font-size:1rem; margin:0 0 10px; text-align:center; letter-spacing:.3px;}
+  nav ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; justify-content:center;}
+  nav li{padding:8px 12px; cursor:pointer; font-size:.78rem; border-radius:6px; background:#242f3d; opacity:.85;}
+  nav li .num{color:var(--accent2); margin-right:6px; font-weight:700;}
+  nav li:hover{opacity:1;}
+  nav li.active{background:var(--accent2); opacity:1; font-weight:600; color:#fff;}
+
+  main{padding:24px 16px; max-width:1100px; margin:0 auto;}
+  .section{display:none;}
+  .section.active{display:block;}
+  h2.title{font-size:1.3rem; margin:0 0 4px; color:var(--accent);}
+  .subtitle{font-size:.8rem; color:#8a8577; margin-bottom:22px;}
+
+  .grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,.04);}
+  .card h3{font-size:.95rem; margin:0 0 10px; color:var(--accent2);}
+  .eyebrow{font-size:.68rem; letter-spacing:1px; text-transform:uppercase; color:#8a8577;}
+
+  input, textarea{width:100%; padding:9px; margin:6px 0; border:1px solid var(--line); border-radius:6px; font-size:.88rem; font-family:inherit;}
+  textarea{resize:vertical; min-height:56px;}
+  button{border:none; background:var(--accent); color:#fff; padding:8px 15px; border-radius:6px; font-size:.83rem; cursor:pointer; margin-top:4px;}
+  button.secondary{background:#8a4b2f;}
+  button:hover{opacity:.9;}
+  .row-btns{display:flex; gap:8px; flex-wrap:wrap;}
+
+  .output, .console{
+    margin-top:12px; font-family:'Courier New', monospace; font-size:.82rem;
+    background:#f0efe9; border-radius:6px; padding:10px; white-space:pre-wrap;
+    line-height:1.55; word-break:break-word;
+  }
+  .value{font-size:2rem; font-weight:700; text-align:center; margin:14px 0;}
+  ul.plain{list-style:none; padding:0; margin:0 0 10px;}
+  ul.plain li{padding:8px 10px; border-bottom:1px solid var(--line); font-size:.9rem;}
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;}
+  .stat{background:#f0efe9; border-radius:8px; padding:10px; text-align:center;}
+  .stat .num{font-size:1.25rem; font-weight:700; color:var(--accent2);}
+  .stat .lbl{font-size:.65rem; text-transform:uppercase; color:#8a8577;}
+  .kv-row{padding:7px 0; border-bottom:1px solid var(--line); font-size:.85rem; display:flex; justify-content:space-between; gap:10px;}
+  .kv-row .label{color:#8a8577; font-size:.72rem; text-transform:uppercase;}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>JS Assignments</h1>
+  <ul id="navList">
+    <li data-target="s1" class="active"><span class="num">01</span>Variables &amp; Operators</li>
+    <li data-target="s2"><span class="num">02</span>IF Else Basics</li>
+    <li data-target="s3"><span class="num">03</span>IF Else Mixed Challenges</li>
+    <li data-target="s4"><span class="num">04</span>Functions Exercise</li>
+    <li data-target="s5"><span class="num">05</span>Loops &amp; Functions</li>
+    <li data-target="s6"><span class="num">06</span>Shopping List</li>
+    <li data-target="s7"><span class="num">07</span>Array Methods</li>
+    <li data-target="s8"><span class="num">08</span>Future Event Countdown</li>
+    <li data-target="s9"><span class="num">09</span>Event Countdown &amp; Duration</li>
+    <li data-target="s10"><span class="num">10</span>Student Bio Formatter</li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ============ SECTION 1: VARIABLES & OPERATORS ============ -->
+  <section class="section active" id="s1">
+    <h2 class="title">01 — Variables &amp; Operators</h2>
+    <div class="subtitle">All 12 exercises + the string/number challenge, run live below.</div>
+    <div class="console" id="out1"></div>
+  </section>
+
+  <!-- ============ SECTION 2: IF ELSE BASICS ============ -->
+  <section class="section" id="s2">
+    <h2 class="title">02 — IF Else Basics</h2>
+    <div class="subtitle">Q1–Q14 solved with the exact input values from the assignment.</div>
+    <div class="console" id="out2"></div>
+  </section>
+
+  <!-- ============ SECTION 3: IF ELSE MIXED CHALLENGES ============ -->
+  <section class="section" id="s3">
+    <h2 class="title">03 — IF and Else Mixed Challenges</h2>
+    <div class="subtitle">All 7 mixed challenges (student results, shopping, gaming, banking, events, jobs, admission).</div>
+    <div class="console" id="out3"></div>
+  </section>
+
+  <!-- ============ SECTION 4: FUNCTIONS EXERCISE ============ -->
+  <section class="section" id="s4">
+    <h2 class="title">04 — Functions Exercise</h2>
+    <div class="subtitle">Marks counter, age counter, and bulb status — interactive.</div>
+    <div class="grid">
+      <div class="card">
+        <span class="eyebrow">Exercise 1</span>
+        <h3>Student Marks Counter</h3>
+        <div class="value" id="marksHeading">50</div>
+        <div class="row-btns">
+          <button id="addBonusBtn">Add Bonus Marks</button>
+          <button class="secondary" id="deductBtn">Deduct Marks</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Exercise 2</span>
+        <h3>Age Counter</h3>
+        <div class="value" id="ageHeading">18</div>
+        <div class="row-btns">
+          <button id="birthdayBtn">Birthday</button>
+          <button class="secondary" id="goBackBtn">Go Back One Year</button>
+        </div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Exercise 3</span>
+        <h3>Light Bulb Status</h3>
+        <div class="value" id="bulbHeading" style="color:#999;">Bulb is OFF</div>
+        <div class="row-btns">
+          <button id="turnOnBtn">Turn ON</button>
+          <button class="secondary" id="turnOffBtn">Turn OFF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5: LOOPS & FUNCTIONS ============ -->
+  <section class="section" id="s5">
+    <h2 class="title">05 — Loops &amp; Functions Exercise</h2>
+    <div class="subtitle">Multiplication table, even numbers, countdown, sum, and number pattern.</div>
+    <div class="grid">
+      <div class="card">
+        <span class="eyebrow">Exercise 1</span>
+        <h3>Multiplication Table</h3>
+        <input type="number" id="tableNumber" placeholder="Table Number (e.g. 5)">
+        <input type="number" id="tableTimes" placeholder="Number of Times (e.g. 10)">
+        <button id="tableBtn">Show Table</button>
+        <div class="output" id="tableOutput"></div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Exercise 2</span>
+        <h3>Even Numbers</h3>
+        <input type="number" id="evenLimit" placeholder="Number (e.g. 20)">
+        <button id="evenBtn">Show Even Numbers</button>
+        <div class="output" id="evenOutput"></div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Exercise 3</span>
+        <h3>Countdown</h3>
+        <input type="number" id="countdownStart" placeholder="Number (e.g. 10)">
+        <button id="countdownBtn">Start Countdown</button>
+        <div class="output" id="countdownOutput"></div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Exercise 4</span>
+        <h3>Sum of Numbers</h3>
+        <input type="number" id="sumLimit" placeholder="Number (e.g. 10)">
+        <button id="sumBtn">Calculate Sum</button>
+        <div class="output" id="sumOutput"></div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Exercise 5</span>
+        <h3>Number Pattern</h3>
+        <input type="number" id="patternLimit" placeholder="Number (e.g. 5)">
+        <button id="patternBtn">Show Pattern</button>
+        <div class="output" id="patternOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6: SHOPPING LIST ============ -->
+  <section class="section" id="s6">
+    <h2 class="title">06 — Shopping List (Array &amp; Loop)</h2>
+    <div class="subtitle">Add items dynamically; total updates using array.length.</div>
+    <div class="card" style="max-width:420px;">
+      <ul class="plain" id="listContainer"></ul>
+      <div class="row-btns">
+        <input type="text" id="itemInput" placeholder="Add an item...">
+        <button id="addItemBtn">Add Item</button>
+      </div>
+      <div style="text-align:right; font-size:.85rem; color:#555; margin-top:10px;" id="totalItems"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 7: ARRAY METHODS ============ -->
+  <section class="section" id="s7">
+    <h2 class="title">07 — Array Methods Practice</h2>
+    <div class="subtitle">Q1–Q10 + bonus challenge, computed and displayed on load.</div>
+    <div class="grid" id="arrApp"></div>
+  </section>
+
+  <!-- ============ SECTION 8: FUTURE EVENT COUNTDOWN ============ -->
+  <section class="section" id="s8">
+    <h2 class="title">08 — Future Event Countdown</h2>
+    <div class="subtitle">Pick a date, click the button, see remaining time.</div>
+    <div class="card" style="max-width:420px;">
+      <input type="date" id="eventDate8">
+      <button id="calcBtn8">Remaining Time</button>
+      <div class="stat-grid" id="results8" style="display:none;">
+        <div class="stat"><div class="num" id="rDays8">0</div><div class="lbl">Days</div></div>
+        <div class="stat"><div class="num" id="rHours8">0</div><div class="lbl">Hours</div></div>
+        <div class="stat"><div class="num" id="rMinutes8">0</div><div class="lbl">Minutes</div></div>
+        <div class="stat"><div class="num" id="rSeconds8">0</div><div class="lbl">Seconds</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 9: EVENT COUNTDOWN & DURATION ============ -->
+  <section class="section" id="s9">
+    <h2 class="title">09 — Event Countdown &amp; Duration Calculator</h2>
+    <div class="subtitle">Difference between two dates in ms, sec, min, hr, days, months, years.</div>
+    <div class="card" style="max-width:460px;">
+      <label style="font-size:.8rem; color:#8a8577;">Today's Date</label>
+      <input type="date" id="todayDate9">
+      <label style="font-size:.8rem; color:#8a8577;">Event Date</label>
+      <input type="date" id="eventDate9">
+      <button id="calcBtn9">Calculate Remaining Time</button>
+      <div id="result9"></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 10: STUDENT BIO FORMATTER ============ -->
+  <section class="section" id="s10">
+    <h2 class="title">10 — Student Bio Formatter</h2>
+    <div class="subtitle">String methods: trim, length, slice, substring, replaceAll, case conversion.</div>
+    <div class="card" style="max-width:480px;">
+      <label style="font-size:.8rem; color:#8a8577;">Student Full Name</label>
+      <input type="text" id="fullName10" placeholder="e.g.   Muhammad Bilal Raza  ">
+      <label style="font-size:.8rem; color:#8a8577;">City</label>
+      <input type="text" id="city10" placeholder="e.g. KARACHI">
+      <label style="font-size:.8rem; color:#8a8577;">Short Introduction</label>
+      <textarea id="intro10" placeholder="e.g. I am a student. Every student should practice JavaScript."></textarea>
+      <div class="row-btns">
+        <button id="formatBtn10">Format Information</button>
+        <button class="secondary" id="checkNameBtn10">Check Name</button>
+      </div>
+      <div id="output10"></div>
+      <div id="nameCheckResult10" style="margin-top:10px; font-size:.88rem; font-weight:600;"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ===================== NAV SWITCHING ===================== */
+document.querySelectorAll('#navList li').forEach(li => {
+  li.addEventListener('click', () => {
+    document.querySelectorAll('#navList li').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
+    li.classList.add('active');
+    document.getElementById(li.dataset.target).classList.add('active');
+  });
+});
+
+/* ===================== 01: VARIABLES & OPERATORS ===================== */
+(function () {
+  const lines = [];
+  const log = (...args) => lines.push(args.join(' '));
+
+  let num1 = 10, num2 = 20;
+  log("Sum:", num1 + num2);
+
+  let a = 50, b = 15;
+  log("Difference:", a - b);
+
+  let x = 12, y = 5;
+  log("Product:", x * y);
+
+  let total = 100, parts = 4;
+  log("Division:", total / parts);
+
+  let math = 80, english = 70, science = 90;
+  let totalMarks = math + english + science;
+  log("Total Marks:", totalMarks);
+
+  let averageMarks = totalMarks / 3;
+  log("Average Marks:", averageMarks);
+
+  let length = 10, width = 5;
+  let area = length * width;
+  log("Area:", area);
+
+  let currentAge = 20;
+  log("Age after 5 years:", currentAge + 5);
+
+  let weeklyPocketMoney = 500;
+  log("Pocket Money for 4 weeks:", weeklyPocketMoney * 4);
+
+  let penPrice = 30, notebookPrice = 120, eraserPrice = 20;
+  log("Total Shopping Bill:", penPrice + notebookPrice + eraserPrice);
+
+  let basicSalary = 30000, bonus = 5000;
+  log("Total Salary:", basicSalary + bonus);
+
+  let match1 = 45, match2 = 60, match3 = 80;
+  log("Total Cricket Score:", match1 + match2 + match3);
+
+  log("");
+  log("--- Challenge Exercise ---");
+  let c = 10, d = "5";
+  log("c + d =", c + d, " (string concatenation)");
+  log("c - d =", c - d, " (number)");
+  log("c * d =", c * d, " (number)");
+  log("c / d =", c / d, " (number)");
+  log("");
+  log("Only c + d is a string; + concatenates when either side is a string,");
+  log("while -, *, / always convert operands to numbers first.");
+
+  document.getElementById('out1').textContent = lines.join('\n');
+})();
+
+/* ===================== 02: IF ELSE BASICS ===================== */
+(function () {
+  const lines = [];
+  const log = (...args) => lines.push(args.join(' '));
+
+  let number = 7;
+  log(number % 2 === 0 ? `${number} is Even` : `${number} is Odd`);
+
+  let number2 = -5;
+  log(number2 > 0 ? "Positive number" : number2 < 0 ? "Negative number" : "Zero");
+
+  let a = 15, b = 20;
+  log(a > b ? "a is bigger" : b > a ? "b is bigger" : "Both numbers are equal");
+
+  let marks = 35;
+  log(marks >= 40 ? "Passed" : "Failed");
+
+  let age = 14;
+  log(age <= 12 ? "Child" : age <= 17 ? "Teenager" : "Adult");
+
+  let karachi = 38, lahore = 42;
+  log(karachi > lahore ? "Karachi is hotter" : lahore > karachi ? "Lahore is hotter" : "Both cities have the same temperature");
+
+  let bill = 750;
+  log(bill >= 1000 ? "10% discount applied" : bill >= 500 ? "5% discount applied" : "No discount applied");
+
+  let battery = 18;
+  log(battery >= 50 ? "Battery Good" : battery >= 20 ? "Battery Low, plug in soon" : "Critical! Plug in now!");
+
+  let day = 6;
+  log(day >= 1 && day <= 5 ? "Weekday, go to school" : day >= 6 && day <= 7 ? "Weekend, enjoy!" : "Invalid day");
+
+  let speed = 95;
+  log(speed < 60 ? "Safe driving" : speed <= 80 ? "Slight overspeed, warning" : speed <= 120 ? "Fine: Rs 500" : "Heavy fine: Rs 2000 + license cancelled");
+
+  let units = 150, totalBill;
+  if (units <= 100) totalBill = units * 5;
+  else if (units <= 300) totalBill = 100 * 5 + (units - 100) * 10;
+  else totalBill = 100 * 5 + 200 * 10 + (units - 300) * 20;
+  log("Total bill: Rs " + totalBill);
+
+  let username = "student", password = "abc123";
+  log(username !== "student" ? "Username not found" : password !== "abc123" ? "Wrong password" : "Login successful!");
+
+  let side1 = 5, side2 = 5, side3 = 8;
+  log(side1 === side2 && side2 === side3 ? "Equilateral triangle" : (side1 === side2 || side2 === side3 || side1 === side3) ? "Isosceles triangle" : "Scalene triangle");
+
+  let items = 12, isMember = false;
+  log(items >= 10 && isMember ? "20% discount" : items >= 10 ? "10% discount" : isMember ? "5% discount" : "No discount");
+
+  const labels = ["Q1 Even/Odd","Q2 Sign","Q3 Bigger","Q4 Pass/Fail","Q5 Age Group","Q6 Hottest City","Q7 Discount","Q8 Battery","Q9 Weekday","Q10 Speed Fine","Q11 Electricity Bill","Q12 Login","Q13 Triangle","Q14 Shopping Cart"];
+  document.getElementById('out2').textContent = lines.map((l,i) => `${labels[i]}: ${l}`).join('\n');
+})();
+
+/* ===================== 03: IF ELSE MIXED CHALLENGES ===================== */
+(function () {
+  const lines = [];
+  const log = (...args) => lines.push(args.join(' '));
+
+  log("--- Challenge 1: Student Result & Eligibility ---");
+  let obtainedMarks = 72, passingMarks = 40, attendance = 85, requiredAttendance = 75;
+  log("1. Has passed:", obtainedMarks >= passingMarks);
+  log("2. Attendance meets requirement:", attendance >= requiredAttendance);
+  log("3. Can sit final exam:", obtainedMarks >= passingMarks && attendance >= requiredAttendance);
+  log("4. Qualifies for scholarship:", obtainedMarks > 70 || attendance > 90);
+  log("5. attendance >= requiredAttendance:", attendance >= requiredAttendance);
+  log("6. obtainedMarks === passingMarks:", obtainedMarks === passingMarks);
+
+  log("");
+  log("--- Challenge 2: Online Shopping Website ---");
+  let cartTotal = 5500, minimumOrder = 3000, walletBalance = 4000, premiumMember = true;
+  log("1. Meets minimum order:", cartTotal >= minimumOrder);
+  log("2. Has enough balance:", walletBalance >= cartTotal);
+  log("3. Order can be placed:", cartTotal >= minimumOrder && walletBalance >= cartTotal);
+  log("4. Gets free delivery:", premiumMember || cartTotal > 5000);
+  log("5. walletBalance >= cartTotal:", walletBalance >= cartTotal);
+  log("6. premiumMember === true:", premiumMember === true);
+
+  log("");
+  log("--- Challenge 3: Gaming Platform ---");
+  let playerLevel = 18, requiredLevel = 15, coins = 1800, requiredCoins = 2000, premiumPass = true;
+  log("1. Level meets requirement:", playerLevel >= requiredLevel);
+  log("2. Has enough coins:", coins >= requiredCoins);
+  log("3. Can unlock special mission:", playerLevel >= requiredLevel && coins >= requiredCoins);
+  log("4. Can access VIP content:", premiumPass || playerLevel > 20);
+  log("5. requiredCoins > coins:", requiredCoins > coins);
+  log("6. premiumPass !== false:", premiumPass !== false);
+
+  log("");
+  log("--- Challenge 4: Bank Account Verification ---");
+  let accountBalance = 50000, withdrawalAmount = 15000, pinVerified = true, dailyLimit = 20000;
+  log("1. Within daily limit:", withdrawalAmount <= dailyLimit);
+  log("2. Enough balance:", accountBalance >= withdrawalAmount);
+  log("3. Withdrawal approved:", pinVerified && accountBalance >= withdrawalAmount);
+  log("4. Can make special withdrawal:", accountBalance > 100000 || pinVerified);
+  log("5. withdrawalAmount <= dailyLimit:", withdrawalAmount <= dailyLimit);
+  log("6. pinVerified === true:", pinVerified === true);
+
+  log("");
+  log("--- Challenge 5: Event Registration System ---");
+  let age = 19, minimumAge = 18, registeredParticipants = 480, maximumParticipants = 500, vipInvite = false;
+  log("1. Meets age requirement:", age >= minimumAge);
+  log("2. Seats available:", registeredParticipants < maximumParticipants);
+  log("3. Can register:", age >= minimumAge && registeredParticipants < maximumParticipants);
+  log("4. Can enter VIP area:", vipInvite || age > 25);
+  log("5. registeredParticipants < maximumParticipants:", registeredParticipants < maximumParticipants);
+  log("6. vipInvite !== true:", vipInvite !== true);
+
+  log("");
+  log("--- Challenge 6: Job Application Portal ---");
+  let experience = 3, requiredExperience = 2, degreeCompleted = true, referralAvailable = false;
+  log("1. Enough experience:", experience >= requiredExperience);
+  log("2. Degree completed:", degreeCompleted === true);
+  log("3. Eligible for interview:", experience >= requiredExperience && degreeCompleted);
+  log("4. Gets priority consideration:", degreeCompleted || referralAvailable);
+  log("5. experience >= requiredExperience:", experience >= requiredExperience);
+  log("6. referralAvailable === true:", referralAvailable === true);
+
+  log("");
+  log("--- Challenge 7: University Admission ---");
+  let testScore = 82, requiredScore = 75, documentsSubmitted = true, sportsQuota = false;
+  log("1. Meets score requirement:", testScore >= requiredScore);
+  log("2. Documents submitted:", documentsSubmitted === true);
+  log("3. Admission can be granted:", testScore >= requiredScore && documentsSubmitted);
+  log("4. Has alternative admission path:", sportsQuota || testScore > 90);
+  log("5. testScore >= requiredScore:", testScore >= requiredScore);
+  log("6. sportsQuota === false:", sportsQuota === false);
+
+  document.getElementById('out3').textContent = lines.join('\n');
+})();
+
+/* ===================== 04: FUNCTIONS EXERCISE ===================== */
+(function () {
+  let marks = 50;
+  const marksHeading = document.getElementById('marksHeading');
+  document.getElementById('addBonusBtn').addEventListener('click', () => { marks += 5; marksHeading.innerHTML = marks; });
+  document.getElementById('deductBtn').addEventListener('click', () => { marks -= 5; marksHeading.innerHTML = marks; });
+
+  let age = 18;
+  const ageHeading = document.getElementById('ageHeading');
+  document.getElementById('birthdayBtn').addEventListener('click', () => { age += 1; ageHeading.innerHTML = age; });
+  document.getElementById('goBackBtn').addEventListener('click', () => { age -= 1; ageHeading.innerHTML = age; });
+
+  const bulbHeading = document.getElementById('bulbHeading');
+  document.getElementById('turnOnBtn').addEventListener('click', () => { bulbHeading.textContent = "Bulb is ON"; bulbHeading.style.color = "#e6a817"; });
+  document.getElementById('turnOffBtn').addEventListener('click', () => { bulbHeading.textContent = "Bulb is OFF"; bulbHeading.style.color = "#999"; });
+})();
+
+/* ===================== 05: LOOPS & FUNCTIONS ===================== */
+(function () {
+  document.getElementById('tableBtn').addEventListener('click', () => {
+    const tableNumber = Number(document.getElementById('tableNumber').value);
+    const times = Number(document.getElementById('tableTimes').value);
+    let result = "";
+    for (let i = 1; i <= times; i++) result += `${tableNumber} x ${i} = ${tableNumber * i}\n`;
+    document.getElementById('tableOutput').textContent = result;
+  });
+
+  document.getElementById('evenBtn').addEventListener('click', () => {
+    const limit = Number(document.getElementById('evenLimit').value);
+    let evens = [];
+    for (let i = 1; i <= limit; i++) if (i % 2 === 0) evens.push(i);
+    document.getElementById('evenOutput').textContent = evens.join(", ");
+  });
+
+  document.getElementById('countdownBtn').addEventListener('click', () => {
+    const start = Number(document.getElementById('countdownStart').value);
+    let result = "";
+    for (let i = start; i >= 1; i--) result += i + "\n";
+    document.getElementById('countdownOutput').textContent = result;
+  });
+
+  document.getElementById('sumBtn').addEventListener('click', () => {
+    const limit = Number(document.getElementById('sumLimit').value);
+    let sum = 0;
+    for (let i = 1; i <= limit; i++) sum += i;
+    document.getElementById('sumOutput').textContent = `Sum from 1 to ${limit} = ${sum}`;
+  });
+
+  document.getElementById('patternBtn').addEventListener('click', () => {
+    const limit = Number(document.getElementById('patternLimit').value);
+    let result = "";
+    for (let i = 1; i <= limit; i++) {
+      let line = "";
+      for (let j = 1; j <= i; j++) line += j;
+      result += line + "\n";
+    }
+    document.getElementById('patternOutput').textContent = result;
+  });
+})();
+
+/* ===================== 06: SHOPPING LIST ===================== */
+(function () {
+  let items = ["Milk", "Bread", "Eggs", "Rice", "Sugar"];
+
+  function renderList() {
+    const listContainer = document.getElementById('listContainer');
+    listContainer.innerHTML = "";
+    for (let i = 0; i < items.length; i++) {
+      const li = document.createElement('li');
+      li.textContent = items[i];
+      listContainer.appendChild(li);
+    }
+    document.getElementById('totalItems').textContent = `Total Items: ${items.length}`;
+  }
+
+  document.getElementById('addItemBtn').addEventListener('click', () => {
+    const itemInput = document.getElementById('itemInput');
+    const newItem = itemInput.value.trim();
+    if (newItem === "") return;
+    items.push(newItem);
+    renderList();
+    itemInput.value = "";
+  });
+
+  renderList();
+})();
+
+/* ===================== 07: ARRAY METHODS ===================== */
+(function () {
+  const app = document.getElementById('arrApp');
+  function addCard(title, lines) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const h3 = document.createElement('h3');
+    h3.textContent = title;
+    card.appendChild(h3);
+    lines.forEach(([label, value]) => {
+      const p = document.createElement('div');
+      p.className = 'output';
+      p.style.margin = '4px 0';
+      p.innerHTML = `<strong>${label}:</strong> ${JSON.stringify(value)}`;
+      card.appendChild(p);
+    });
+    app.appendChild(card);
+  }
+
+  let q1 = ["Karachi", "Lahore", "Islamabad", "Multan", "Peshawar"];
+  q1.push("Quetta", "Faisalabad");
+  addCard("Q1 — push()", [["Updated array", q1]]);
+
+  let q2 = ["Pizza", "Burger", "Biryani", "Pasta", "Sushi", "Fries"];
+  q2.pop();
+  addCard("Q2 — pop()", [["Updated array", q2]]);
+
+  let q3 = ["Red", "Blue", "Green", "Yellow", "Purple"];
+  q3.shift();
+  let q3Result = ""; for (let i = 0; i < q3.length; i++) q3Result += q3[i] + " ";
+  addCard("Q3 — shift()", [["Remaining colors", q3Result.trim()]]);
+
+  let q4 = ["JavaScript", "Python", "Java", "C++", "PHP"];
+  q4.unshift("HTML", "CSS");
+  addCard("Q4 — unshift()", [["Updated array", q4]]);
+
+  let q5 = ["Apple", "Banana", "Mango", "Grapes", "Orange", "Kiwi", "Papaya", "Peach"];
+  let q5Copy = q5.slice(2, 6);
+  addCard("Q5 — slice()", [["Original array", q5], ["Copied array", q5Copy]]);
+
+  let q6 = ["Dog", "Cat", "Cow", "Horse", "Goat", "Sheep", "Rabbit"];
+  q6.splice(2, 0, "Lion", "Tiger");
+  addCard("Q6 — splice() insert", [["Updated array", q6]]);
+
+  let q7 = ["Toyota", "Honda", "Suzuki", "Kia", "Hyundai", "Nissan"];
+  q7.splice(2, 2);
+  addCard("Q7 — splice() remove", [["Updated array", q7]]);
+
+  let q8 = ["Math", "Physics", "Chemistry", "Biology", "History", "Art"];
+  q8.splice(1, 1, "Computer Science");
+  addCard("Q8 — splice() replace", [["Updated array", q8]]);
+
+  let q9 = ["Ali", "Sara", "Bilal", "Hina", "Omar", "Zara", "Usman", "Iqra", "Adeel", "Mahnoor"];
+  q9.push("Fatima", "Hamza"); q9.shift(); q9.unshift("Ahmed"); q9.pop();
+  let q9Result = ""; for (let i = 0; i < q9.length; i++) q9Result += q9[i] + " ";
+  addCard("Q9 — combined operations", [["Final array", q9Result.trim()]]);
+
+  let q10 = ["Samsung", "Apple", "Nokia", "Vivo", "Oppo", "Huawei", "Xiaomi", "Realme"];
+  q10.push("OnePlus"); q10.shift(); q10.unshift("Apple");
+  let q10Copy = q10.slice(-4);
+  q10.splice(3, 0, "Nothing");
+  let q10Result = "", q10CopyResult = "";
+  for (let i = 0; i < q10.length; i++) q10Result += q10[i] + " ";
+  for (let i = 0; i < q10Copy.length; i++) q10CopyResult += q10Copy[i] + " ";
+  addCard("Q10 — combined + slice + splice", [["Updated array", q10Result.trim()], ["Copied (last 4 before splice)", q10CopyResult.trim()]]);
+
+  let bonus = [1,2,3,4,5,6,7,8,9,10];
+  bonus.push(100, 200); bonus.shift(); bonus.unshift(0);
+  let bonusCopy = bonus.slice(3, 8);
+  bonus.splice(3, 1, 999);
+  let bonusResult = "", bonusCopyResult = "";
+  for (let i = 0; i < bonus.length; i++) bonusResult += bonus[i] + " ";
+  for (let i = 0; i < bonusCopy.length; i++) bonusCopyResult += bonusCopy[i] + " ";
+  addCard("⭐ Bonus — numbers", [["Final array", bonusResult.trim()], ["Copied middle array", bonusCopyResult.trim()]]);
+})();
+
+/* ===================== 08: FUTURE EVENT COUNTDOWN ===================== */
+(function () {
+  document.getElementById('calcBtn8').addEventListener('click', () => {
+    const eventDateValue = document.getElementById('eventDate8').value;
+    if (!eventDateValue) return;
+    const eventDate = new Date(eventDateValue);
+    const now = new Date();
+    const diffMs = eventDate.getTime() - now.getTime();
+    if (diffMs < 0) { alert("That date has already passed!"); return; }
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSeconds / (3600 * 24));
+    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    document.getElementById('rDays8').textContent = days;
+    document.getElementById('rHours8').textContent = hours;
+    document.getElementById('rMinutes8').textContent = minutes;
+    document.getElementById('rSeconds8').textContent = seconds;
+    document.getElementById('results8').style.display = 'grid';
+  });
+})();
+
+/* ===================== 09: EVENT COUNTDOWN & DURATION ===================== */
+(function () {
+  document.getElementById('calcBtn9').addEventListener('click', () => {
+    const todayValue = document.getElementById('todayDate9').value;
+    const eventValue = document.getElementById('eventDate9').value;
+    const resultDiv = document.getElementById('result9');
+    if (!todayValue || !eventValue) {
+      resultDiv.innerHTML = "<p style='color:#b3261e;'>Please select both dates.</p>";
+      return;
+    }
+    const todayDate = new Date(todayValue);
+    const eventDate = new Date(eventValue);
+    const diffMs = eventDate.getTime() - todayDate.getTime();
+    const diffSeconds = diffMs / 1000;
+    const diffMinutes = diffSeconds / 60;
+    const diffHours = diffMinutes / 60;
+    const diffDays = diffHours / 24;
+    const diffMonths = diffDays / 30.44;
+    const diffYears = diffDays / 365.25;
+    resultDiv.innerHTML = `
+      <div class="kv-row"><span class="label">Milliseconds</span><span>${diffMs.toFixed(0)}</span></div>
+      <div class="kv-row"><span class="label">Seconds</span><span>${diffSeconds.toFixed(0)}</span></div>
+      <div class="kv-row"><span class="label">Minutes</span><span>${diffMinutes.toFixed(1)}</span></div>
+      <div class="kv-row"><span class="label">Hours</span><span>${diffHours.toFixed(1)}</span></div>
+      <div class="kv-row"><span class="label">Days</span><span>${diffDays.toFixed(1)}</span></div>
+      <div class="kv-row"><span class="label">Months (approx.)</span><span>${diffMonths.toFixed(1)}</span></div>
+      <div class="kv-row"><span class="label">Years (approx.)</span><span>${diffYears.toFixed(2)}</span></div>
+    `;
+  });
+})();
+
+/* ===================== 10: STUDENT BIO FORMATTER ===================== */
+(function () {
+  document.getElementById('formatBtn10').addEventListener('click', () => {
+    const rawName = document.getElementById('fullName10').value;
+    const rawCity = document.getElementById('city10').value;
+    const rawIntro = document.getElementById('intro10').value;
+
+    const cleanName = rawName.trim();
+    const nameLength = cleanName.length;
+    const firstName = cleanName.slice(0, cleanName.indexOf(" ") !== -1 ? cleanName.indexOf(" ") : cleanName.length);
+    const upperName = cleanName.toUpperCase();
+    const lowerCity = rawCity.toLowerCase();
+    const updatedIntro = rawIntro.replaceAll("student", "developer");
+    const first20Chars = rawIntro.substring(0, 20);
+
+    document.getElementById('output10').innerHTML = `
+      <div class="kv-row"><span class="label">Clean Name</span><span>${cleanName}</span></div>
+      <div class="kv-row"><span class="label">Name Length</span><span>${nameLength}</span></div>
+      <div class="kv-row"><span class="label">First Name</span><span>${firstName}</span></div>
+      <div class="kv-row"><span class="label">Uppercase Name</span><span>${upperName}</span></div>
+      <div class="kv-row"><span class="label">City</span><span>${lowerCity}</span></div>
+      <div class="kv-row"><span class="label">Updated Introduction</span><span>${updatedIntro}</span></div>
+      <div class="kv-row"><span class="label">First 20 Characters</span><span>${first20Chars}</span></div>
+    `;
+    document.getElementById('nameCheckResult10').textContent = "";
+  });
+
+  document.getElementById('checkNameBtn10').addEventListener('click', () => {
+    const cleanName = document.getElementById('fullName10').value.trim();
+    const resultDiv = document.getElementById('nameCheckResult10');
+    if (cleanName.indexOf("Bilal") !== -1) {
+      resultDiv.textContent = "Bilal is present in the name.";
+      resultDiv.style.color = "#1f6f5c";
+    } else {
+      resultDiv.textContent = "Bilal is not present.";
+      resultDiv.style.color = "#b3261e";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
